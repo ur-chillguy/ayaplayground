@@ -4,6 +4,7 @@ Gambar karakter dan rumahnya sendiri, lalu lihat semuanya hidup. Satu file HTML,
 
 - Karakter: gambar per bagian (ikuti garis atau bebas) atau **dari foto** gambar di kertas
 - Rumah: susun ruangan bertingkat, gambar isinya (kursi, kompor, kasur, dll.) atau pakai foto sebagai latar
+- **Istana** (mode terpisah): dandani Pangeran dan Putri dengan 12 kategori, masing-masing minimal 50 pilihan, plus warna. Hasilnya main di panggung yang sama dengan karakter gambar sendiri
 - Karakter bergerak, berinteraksi dengan benda, plus aksi hai, lompat, lari, dansa, putar
 - BGM dan SFX dibuat langsung di browser (Web Audio), tanpa file audio
 - Data tersimpan di perangkat (IndexedDB), tidak ada yang dikirim ke mana pun
