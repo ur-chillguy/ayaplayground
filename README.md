@@ -14,3 +14,6 @@ Buka `index.html`, atau lewat GitHub Pages.
 Buka linknya di Chrome, lalu menu ⋮ → **Instal aplikasi** (atau *Tambahkan ke layar utama*). Setelah itu jalan fullscreen dan bisa offline. Saat ada versi baru, buka app sekali dengan internet, lalu tutup dan buka lagi.
 
 Dibuat oleh [ur.chillguy](https://instagram.com/ur.chillguy)
+
+## APK (Android)
+APK dibangun otomatis oleh GitHub Actions (`.github/workflows/build-apk.yml`). Unduh `Ayas-Playground.apk` dari halaman **Releases** (tag `apk-latest`), lalu pasang di tablet (izinkan *install dari sumber tidak dikenal*). Keystore di `android-signing/` adalah kunci debug publik supaya update bisa menimpa versi lama; jangan dipakai untuk Play Store.
