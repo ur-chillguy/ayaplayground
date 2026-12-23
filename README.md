@@ -10,4 +10,7 @@ Gambar karakter dan rumahnya sendiri, lalu lihat semuanya hidup. Satu file HTML,
 
 Buka `index.html`, atau lewat GitHub Pages.
 
+## Pasang di Android
+Buka linknya di Chrome, lalu menu ⋮ → **Instal aplikasi** (atau *Tambahkan ke layar utama*). Setelah itu jalan fullscreen dan bisa offline. Saat ada versi baru, buka app sekali dengan internet, lalu tutup dan buka lagi.
+
 Dibuat oleh [ur.chillguy](https://instagram.com/ur.chillguy)
