@@ -30,8 +30,22 @@ for d,s in {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}.items():
 P
 # izin kamera supaya tombol "Dari foto" bisa membuka kamera
 grep -q 'android.permission.CAMERA' app/src/main/AndroidManifest.xml || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n</manifest>#' app/src/main/AndroidManifest.xml
+# kunci tetap + nomor versi naik, supaya APK baru bisa menimpa yang lama tanpa uninstall (gambar anak tidak hilang)
+sed -i -E "s/versionCode [0-9]+/versionCode ${BUILD_NO:-1}/; s/versionName \"[^\"]*\"/versionName \"0.4.${BUILD_NO:-1}\"/" app/build.gradle
+cat >> app/build.gradle <<G
+
+android {
+    signingConfigs {
+        debug {
+            storeFile file("$ROOT/android-signing/debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+}
+G
 if [ "${SKIP_GRADLE:-0}" = "1" ]; then echo "SKIP_GRADLE: persiapan selesai"; exit 0; fi
-mkdir -p ~/.android && cp "$ROOT/android-signing/debug.keystore" ~/.android/debug.keystore
 chmod +x gradlew && ./gradlew --no-daemon assembleDebug
 cp app/build/outputs/apk/debug/app-debug.apk "$ROOT/Ayas-Playground.apk"
 echo "APK: $ROOT/Ayas-Playground.apk"

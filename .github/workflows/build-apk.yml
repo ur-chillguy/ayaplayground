@@ -20,6 +20,13 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - run: pip install pillow
       - run: ./scripts/build-apk.sh
+        env:
+          BUILD_NO: ${{ github.run_number }}
+      - name: Pastikan tanda tangan APK memakai kunci di repo
+        run: |
+          want=$(keytool -list -v -keystore android-signing/debug.keystore -storepass android | grep 'SHA256:' | sed 's/.*SHA256: //; s/://g' | tr 'A-F' 'a-f')
+          got=$("$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs Ayas-Playground.apk | grep -m1 'SHA-256 digest' | sed 's/.*: //')
+          echo "$want"; echo "$got"; test "$want" = "$got"
       - uses: actions/upload-artifact@v4
         with: {name: Ayas-Playground-apk, path: Ayas-Playground.apk}
       - name: Publish release
