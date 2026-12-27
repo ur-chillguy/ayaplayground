@@ -21,3 +21,6 @@ Dibuat oleh [ur.chillguy](https://instagram.com/ur.chillguy)
 
 ## APK (Android)
 APK dibangun otomatis oleh GitHub Actions (`.github/workflows/build-apk.yml`). Unduh `Ayas-Playground.apk` dari halaman **Releases** (tag `apk-latest`), lalu pasang di tablet (izinkan *install dari sumber tidak dikenal*). Keystore di `android-signing/` adalah kunci debug publik supaya update bisa menimpa versi lama; jangan dipakai untuk Play Store.
+
+### Pembaruan otomatis di APK
+Mulai v0.5.1, APK mengecek versi terbaru saat dibuka, mengunduhnya, lalu memakainya di pembukaan berikutnya. Setiap mengubah `index.html`, naikkan angka `aya-build` (dan `VERSION` di `sw.js`). APK baru hanya perlu dipasang kalau bagian Android-nya berubah.

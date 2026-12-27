@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Aya's Playground">
+<meta name="aya-build" content="51">
 <title>Aya's Playground</title>
 <meta name="description" content="Aya's Playground: gambar karakter dan rumahnya, lalu lihat semuanya hidup.">
 <meta name="theme-color" content="#fff8e8">
@@ -158,7 +159,7 @@ h3{margin:0;font-size:19px}
 <body>
 
 <section id="sc-home" class="screen on">
- <h1>Aya's Playground ✨ <small>v0.5</small></h1>
+ <h1>Aya's Playground ✨ <small>v0.5.1</small></h1>
  <p class="sub">Gambar karakter dan rumahnya, lalu lihat semuanya hidup!</p>
  <div class="row">
   <button class="btn o" id="hCreate">✏️ Karakter</button>
@@ -1909,7 +1910,7 @@ $('rUndoO').onclick=()=>{ac();undoObj()};
  }));
  for(const k in DB.house)if(!roomById(DB.house[k]))delete DB.house[k];
  if(!DB.rooms.length){const room=newRoom('taman');DB.house['0,'+(ROWS-1)]=room.id;dbSave()}
- renderHome();
+ renderHome();window.ayaSiap=true;
 })();
 renderHome();
 </script>

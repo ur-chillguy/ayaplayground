@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Aya's Playground</title><style>html,body{margin:0;height:100%;background:#fff8e8}</style></head><body>
+<script>
+/* Pemuat APK: buka versi terbaru yang sudah terunduh, kalau tidak ada pakai versi bawaan (app.html).
+   Alamat app tidak berubah (https://localhost), jadi gambar yang tersimpan tidak hilang. */
+(async function(){
+ const URLS=['https://ur-chillguy.github.io/ayaplayground/index.html','https://raw.githubusercontent.com/ur-chillguy/ayaplayground/main/index.html'];
+ const build=h=>{const m=/<meta name="aya-build" content="(\d+)">/.exec(h||'');return m?+m[1]:0};
+ const utuh=h=>typeof h==='string'&&h.length>100000&&build(h)>0&&/<\/html>\s*$/.test(h);
+ let db=null;
+ const op=(mode,fn)=>new Promise(res=>{if(!db){res(null);return}try{const q=fn(db.transaction('f',mode).objectStore('f'));q.onsuccess=()=>res(q.result===undefined?null:q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
+ const get=k=>op('readonly',s=>s.get(k)),set=(k,v)=>op('readwrite',s=>s.put(v,k)),del=k=>op('readwrite',s=>s.delete(k));
+ await new Promise(res=>{try{const r=indexedDB.open('aya-pembaruan',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>{db=r.result;res()};r.onerror=r.onblocked=()=>res()}catch(e){res()}});
+ const asli=await (await fetch('app.html')).text();
+ let html=asli,baru=await get('html');
+ /* versi unduhan yang dua kali gagal terbuka dibuang, kembali ke bawaan (sekali bisa jadi cuma ditutup terlalu cepat) */
+ if(baru&&utuh(baru)&&build(baru)>build(asli)){const c=await get('coba'),n=c&&c.b===build(baru)?c.n:0;if(n>=2){await set('tolak',build(baru));await del('html');await del('coba')}else{await set('coba',{b:build(baru),n:n+1});html=baru}}
+ else if(baru)await del('html');
+ const kini=build(html);let siap=false,cek=0,pergi=0;
+ document.open();document.write(html);document.close();
+ let n=0;const t=setInterval(()=>{if(window.ayaSiap){clearInterval(t);del('coba')}else if(++n>120)clearInterval(t)},250);
+ async function periksa(){
+  if(siap||Date.now()-cek<36e5)return;cek=Date.now();const tolak=await get('tolak')||0;
+  for(const u of URLS){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;const h=await r.text();if(!utuh(h))continue;
+    if(build(h)>kini&&build(h)!==tolak){await set('html',h);if(await get('html')===h){siap=true;try{toast('Versi baru sudah siap ✨ Tutup lalu buka lagi ya')}catch(e){}}}return}catch(e){}}
+  cek=0;
+ }
+ setTimeout(periksa,4000);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){pergi=Date.now();return}
+  const h=document.getElementById('sc-home');if(siap&&h&&h.classList.contains('on')&&Date.now()-pergi>6e4){location.reload();return}periksa()});
+ addEventListener('online',periksa);
+})();
+</script></body></html>

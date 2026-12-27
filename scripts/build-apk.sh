@@ -4,7 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${OUT:-$ROOT/.apkbuild}"
 rm -rf "$OUT" && mkdir -p "$OUT/www" && cd "$OUT"
-cp "$ROOT"/index.html "$ROOT"/manifest.webmanifest "$ROOT"/icon-*.png "$ROOT"/apple-touch-icon.png www/
+cp "$ROOT"/index.html www/app.html && cp "$ROOT"/apk/loader.html www/index.html # pemuat dengan pembaruan otomatis
+cp "$ROOT"/manifest.webmanifest "$ROOT"/icon-*.png "$ROOT"/apple-touch-icon.png www/
 cat > package.json <<'J'
 {"name":"ayas-playground-apk","version":"1.0.0","private":true}
 J
