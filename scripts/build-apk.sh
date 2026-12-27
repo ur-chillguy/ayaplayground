@@ -31,7 +31,7 @@ P
 # izin kamera supaya tombol "Dari foto" bisa membuka kamera
 grep -q 'android.permission.CAMERA' app/src/main/AndroidManifest.xml || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n</manifest>#' app/src/main/AndroidManifest.xml
 # kunci tetap + nomor versi naik, supaya APK baru bisa menimpa yang lama tanpa uninstall (gambar anak tidak hilang)
-sed -i -E "s/versionCode [0-9]+/versionCode ${BUILD_NO:-1}/; s/versionName \"[^\"]*\"/versionName \"0.4.${BUILD_NO:-1}\"/" app/build.gradle
+sed -i -E "s/versionCode [0-9]+/versionCode ${BUILD_NO:-1}/; s/versionName \"[^\"]*\"/versionName \"0.5.${BUILD_NO:-1}\"/" app/build.gradle
 cat >> app/build.gradle <<G
 
 android {

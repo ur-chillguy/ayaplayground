@@ -3,7 +3,10 @@
 Gambar karakter dan rumahnya sendiri, lalu lihat semuanya hidup. Satu file HTML, jalan di browser HP atau tablet, tanpa server.
 
 - Karakter: gambar per bagian (ikuti garis atau bebas) atau **dari foto** gambar di kertas
-- Rumah: susun ruangan bertingkat, gambar isinya (kursi, kompor, kasur, dll.) atau pakai foto sebagai latar
+- Rumah: susun ruangan bertingkat, gambar isinya sendiri atau pakai foto sebagai latar
+- **Benda siap pakai**: 94 benda dalam 10 kategori, 14 warna, bisa dihias sendiri. Ada 18 motif dinding, 12 lantai, dan tombol isi otomatis
+- **Tangga**: beton, kayu, istana, pelangi, putar, lift, atau panjat, di kiri atau kanan
+- **Panggung**: seret karakter dengan jari, siang/malam dengan lampu yang menyala, ayunan, perosotan, trampolin
 - **Istana** (mode terpisah): dandani Pangeran dan Putri dengan 12 kategori, masing-masing minimal 50 pilihan, plus warna. Hasilnya main di panggung yang sama dengan karakter gambar sendiri
 - Karakter bergerak, berinteraksi dengan benda, plus aksi hai, lompat, lari, dansa, putar
 - BGM dan SFX dibuat langsung di browser (Web Audio), tanpa file audio
